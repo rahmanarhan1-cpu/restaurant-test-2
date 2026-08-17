@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Order Food</title>
+</head>
+<body>
+  <h1>Place Your Order</h1>
+
+  <form id="orderForm">
+    <label>Name: <input type="text" id="customerName" required></label><br><br>
+    <label>Phone: <input type="text" id="phone"></label><br><br>
+
+    <h3>Menu</h3>
+    <label><input type="checkbox" name="item" value="Burger"> Burger - $5</label><br>
+    <label><input type="checkbox" name="item" value="Pizza"> Pizza - $8</label><br>
+    <label><input type="checkbox" name="item" value="Fries"> Fries - $3</label><br>
+    <label><input type="checkbox" name="item" value="Soda"> Soda - $2</label><br><br>
+
+    <button type="submit">Place Order</button>
+  </form>
+
+  <p id="status"></p>
+
+  <script>
+    document.getElementById('orderForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const customerName = document.getElementById('customerName').value;
+      const phone = document.getElementById('phone').value;
+      const items = Array.from(document.querySelectorAll('input[name="item"]:checked'))
+        .map(el => el.value);
+
+      const statusEl = document.getElementById('status');
+
+      if (items.length === 0) {
+        statusEl.textContent = 'Please select at least one item.';
+        return;
+      }
+
+      statusEl.textContent = 'Sending order...';
+
+      try {
+        const res = await fetch('/order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ customerName, phone, items })
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+          statusEl.textContent = `Order placed! Order ID: ${data.order.id}`;
+          e.target.reset();
+        } else {
+          statusEl.textContent = `Error: ${data.error}`;
+        }
+      } catch (err) {
+        statusEl.textContent = 'Could not reach server.';
+        console.error(err);
+      }
+    });
+  </script>
+</body>
+</html>
