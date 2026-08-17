@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin - Orders</title>
+</head>
+<body>
+  <h1>Incoming Orders</h1>
+  <button onclick="loadOrders()">Refresh</button>
+
+  <table border="1" cellpadding="8" id="ordersTable">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>Items</th>
+        <th>Time</th>
+      </tr>
+    </thead>
+    <tbody id="ordersBody"></tbody>
+  </table>
+
+  <script>
+    async function loadOrders() {
+      const res = await fetch('/orders');
+      const orders = await res.json();
+
+      const body = document.getElementById('ordersBody');
+      body.innerHTML = '';
+
+      orders.forEach(order => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${order.id}</td>
+          <td>${order.customerName}</td>
+          <td>${order.phone}</td>
+          <td>${order.items.join(', ')}</td>
+          <td>${new Date(order.createdAt).toLocaleString()}</td>
+        `;
+        body.appendChild(row);
+      });
+    }
+
+    loadOrders();
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin - Orders</title>
+</head>
+<body>
+  <h1>Incoming Orders</h1>
+  <button onclick="loadOrders()">Refresh</button>
+
+  <table border="1" cellpadding="8" id="ordersTable">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>Items</th>
+        <th>Time</th>
+      </tr>
+    </thead>
+    <tbody id="ordersBody"></tbody>
+  </table>
+
+  <script>
+    async function loadOrders() {
+      const res = await fetch('/orders');
+      const orders = await res.json();
+
+      const body = document.getElementById('ordersBody');
+      body.innerHTML = '';
+
+      orders.forEach(order => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${order.id}</td>
+          <td>${order.customerName}</td>
+          <td>${order.phone}</td>
+          <td>${order.items.join(', ')}</td>
+          <td>${new Date(order.createdAt).toLocaleString()}</td>
+        `;
+        body.appendChild(row);
+      });
+    }
+
+    loadOrders();
+  </script>
+</body>
+</html>
